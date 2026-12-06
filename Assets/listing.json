@@ -1,16 +1,23 @@
 {
-  "category" : "developer",
-  "keywords" : [
+  "name": "PRReview",
+  "tagline": "A pull request's whole history as evidence: every iteration, review, thread, edit and check, each quoted from its source.",
+  "category": "developer",
+  "keywords": [
     "pull request",
     "github",
     "code review",
     "history",
     "range-diff"
   ],
-  "license" : "MIT",
-  "name" : "PRReview",
-  "platforms" : [
+  "platforms": [
     "macOS 26"
   ],
-  "tagline" : "A pull request's whole history as evidence: every iteration, review, thread, edit and check, each quoted from its source."
+  "license": "MIT",
+  "illustrations": [
+    {
+      "path": "Assets/illustrations/what-you-get.png",
+      "alt": "A Craft reply quoting the review thread that changed a file read into batches, with the hunk it touched, beside the pull request’s trail: iterations, review, thread, push, checks, merge.",
+      "caption": "A pull request’s whole history, read from a link, every decision quoted."
+    }
+  ]
 }
