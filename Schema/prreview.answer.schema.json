@@ -1,0 +1,1998 @@
+{
+  "$id" : "https://github.com/rao-craft/PRReviewAgent/blob/main/Schema/prreview.answer.schema.json",
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "allOf" : [
+    {
+      "$ref" : "https://github.com/riteshpakala/Granite/blob/main/Schema/granite-agent-answer.schema.json"
+    }
+  ],
+  "description" : "A granite-answer/1 answer: `paths` always empty, the action that ran, and the keys that action gives.",
+  "properties" : {
+    "decision" : {
+      "properties" : {
+        "about" : {
+          "properties" : {
+            "commit" : {
+              "type" : "string"
+            },
+            "current" : {
+              "type" : "string"
+            },
+            "end" : {
+              "type" : "integer"
+            },
+            "line" : {
+              "type" : "integer"
+            },
+            "path" : {
+              "type" : "string"
+            },
+            "side" : {
+              "enum" : [
+                "new",
+                "old"
+              ],
+              "type" : "string"
+            }
+          },
+          "required" : [
+            "path",
+            "line"
+          ],
+          "type" : "object"
+        },
+        "basis" : {
+          "enum" : [
+            "thread",
+            "changes-requested",
+            "blame",
+            "fixup",
+            "range-diff",
+            "fold",
+            "revert-message",
+            "revert-patch",
+            "rebase",
+            "merge-in",
+            "title",
+            "body",
+            "base",
+            "transition",
+            "rerun",
+            "merged",
+            "closed"
+          ],
+          "type" : "string"
+        },
+        "by" : {
+          "type" : "string"
+        },
+        "evidence" : {
+          "items" : {
+            "properties" : {
+              "at" : {
+                "type" : "string"
+              },
+              "by" : {
+                "type" : "string"
+              },
+              "id" : {
+                "type" : "integer"
+              },
+              "of" : {
+                "type" : "integer"
+              },
+              "part" : {
+                "type" : "integer"
+              },
+              "quote" : {
+                "type" : "string"
+              },
+              "source" : {
+                "properties" : {
+                  "kind" : {
+                    "enum" : [
+                      "commit",
+                      "review",
+                      "thread-comment",
+                      "issue-comment",
+                      "body",
+                      "title",
+                      "edit",
+                      "event",
+                      "check",
+                      "status",
+                      "run",
+                      "git",
+                      "issue"
+                    ],
+                    "type" : "string"
+                  },
+                  "read" : {
+                    "type" : "string"
+                  },
+                  "ref" : {
+                    "type" : "string"
+                  },
+                  "url" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [
+                  "kind",
+                  "ref"
+                ],
+                "type" : "object"
+              },
+              "step" : {
+                "type" : "integer"
+              }
+            },
+            "required" : [
+              "id",
+              "source",
+              "quote"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "hunks" : {
+          "items" : {
+            "properties" : {
+              "id" : {
+                "type" : "integer"
+              },
+              "kind" : {
+                "enum" : [
+                  "change",
+                  "anchored",
+                  "interdiff",
+                  "resolution",
+                  "final",
+                  "rest"
+                ],
+                "type" : "string"
+              },
+              "of" : {
+                "type" : "integer"
+              },
+              "part" : {
+                "type" : "integer"
+              },
+              "path" : {
+                "type" : "string"
+              },
+              "role" : {
+                "enum" : [
+                  "introduced",
+                  "changed",
+                  "removed",
+                  "anchored",
+                  "touched",
+                  "interdiff",
+                  "resolution"
+                ],
+                "type" : "string"
+              },
+              "step" : {
+                "type" : "integer"
+              },
+              "text" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "id",
+              "kind",
+              "path",
+              "text"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "id" : {
+          "type" : "integer"
+        },
+        "kind" : {
+          "enum" : [
+            "thread",
+            "request",
+            "rewrite",
+            "drop",
+            "revert",
+            "sync",
+            "text",
+            "checks",
+            "end"
+          ],
+          "type" : "string"
+        },
+        "links" : {
+          "items" : {
+            "properties" : {
+              "basis" : {
+                "enum" : [
+                  "same-lines",
+                  "same-commit",
+                  "same-thread"
+                ],
+                "type" : "string"
+              },
+              "decision" : {
+                "type" : "integer"
+              }
+            },
+            "required" : [
+              "decision",
+              "basis"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "outcome" : {
+          "items" : {
+            "properties" : {
+              "by" : {
+                "type" : "string"
+              },
+              "commit" : {
+                "type" : "string"
+              },
+              "fact" : {
+                "enum" : [
+                  "replied",
+                  "touched",
+                  "outdated",
+                  "resolved",
+                  "open",
+                  "approved",
+                  "requested-again",
+                  "dismissed",
+                  "pushed",
+                  "no-push",
+                  "rewritten",
+                  "removed",
+                  "folded",
+                  "gone",
+                  "survives",
+                  "reverted",
+                  "restored",
+                  "clean",
+                  "conflicts",
+                  "changed",
+                  "passed",
+                  "failing",
+                  "rerun",
+                  "merged",
+                  "squashed",
+                  "rebased",
+                  "unknown",
+                  "closed",
+                  "approved-before-head"
+                ],
+                "type" : "string"
+              },
+              "hunk" : {
+                "type" : "integer"
+              },
+              "lines" : {
+                "type" : "integer"
+              },
+              "step" : {
+                "type" : "integer"
+              }
+            },
+            "required" : [
+              "fact"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "step" : {
+          "type" : "integer"
+        },
+        "steps" : {
+          "items" : {
+            "type" : "integer"
+          },
+          "type" : "array"
+        },
+        "url" : {
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "id",
+        "kind",
+        "basis",
+        "step",
+        "outcome",
+        "evidence",
+        "hunks",
+        "links",
+        "steps"
+      ],
+      "type" : "object"
+    },
+    "decisions" : {
+      "items" : {
+        "properties" : {
+          "about" : {
+            "properties" : {
+              "commit" : {
+                "type" : "string"
+              },
+              "current" : {
+                "type" : "string"
+              },
+              "end" : {
+                "type" : "integer"
+              },
+              "line" : {
+                "type" : "integer"
+              },
+              "path" : {
+                "type" : "string"
+              },
+              "side" : {
+                "enum" : [
+                  "new",
+                  "old"
+                ],
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "path",
+              "line"
+            ],
+            "type" : "object"
+          },
+          "by" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer"
+          },
+          "kind" : {
+            "enum" : [
+              "thread",
+              "request",
+              "rewrite",
+              "drop",
+              "revert",
+              "sync",
+              "text",
+              "checks",
+              "end"
+            ],
+            "type" : "string"
+          },
+          "outcome" : {
+            "items" : {
+              "enum" : [
+                "replied",
+                "touched",
+                "outdated",
+                "resolved",
+                "open",
+                "approved",
+                "requested-again",
+                "dismissed",
+                "pushed",
+                "no-push",
+                "rewritten",
+                "removed",
+                "folded",
+                "gone",
+                "survives",
+                "reverted",
+                "restored",
+                "clean",
+                "conflicts",
+                "changed",
+                "passed",
+                "failing",
+                "rerun",
+                "merged",
+                "squashed",
+                "rebased",
+                "unknown",
+                "closed",
+                "approved-before-head"
+              ],
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "step" : {
+            "type" : "integer"
+          }
+        },
+        "required" : [
+          "id",
+          "kind",
+          "step",
+          "outcome"
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "file" : {
+      "properties" : {
+        "binary" : {
+          "type" : "boolean"
+        },
+        "evidence" : {
+          "items" : {
+            "properties" : {
+              "at" : {
+                "type" : "string"
+              },
+              "by" : {
+                "type" : "string"
+              },
+              "id" : {
+                "type" : "integer"
+              },
+              "of" : {
+                "type" : "integer"
+              },
+              "part" : {
+                "type" : "integer"
+              },
+              "quote" : {
+                "type" : "string"
+              },
+              "source" : {
+                "properties" : {
+                  "kind" : {
+                    "enum" : [
+                      "commit",
+                      "review",
+                      "thread-comment",
+                      "issue-comment",
+                      "body",
+                      "title",
+                      "edit",
+                      "event",
+                      "check",
+                      "status",
+                      "run",
+                      "git",
+                      "issue"
+                    ],
+                    "type" : "string"
+                  },
+                  "read" : {
+                    "type" : "string"
+                  },
+                  "ref" : {
+                    "type" : "string"
+                  },
+                  "url" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [
+                  "kind",
+                  "ref"
+                ],
+                "type" : "object"
+              },
+              "step" : {
+                "type" : "integer"
+              }
+            },
+            "required" : [
+              "id",
+              "source",
+              "quote"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "hunks" : {
+          "items" : {
+            "properties" : {
+              "base" : {
+                "items" : {
+                  "properties" : {
+                    "at" : {
+                      "type" : "string"
+                    },
+                    "by" : {
+                      "type" : "string"
+                    },
+                    "commit" : {
+                      "type" : "string"
+                    },
+                    "end" : {
+                      "type" : "integer"
+                    },
+                    "line" : {
+                      "type" : "integer"
+                    },
+                    "pull" : {
+                      "type" : "integer"
+                    },
+                    "said" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [
+                    "commit",
+                    "said",
+                    "by",
+                    "at",
+                    "line",
+                    "end"
+                  ],
+                  "type" : "object"
+                },
+                "type" : "array"
+              },
+              "decisions" : {
+                "items" : {
+                  "type" : "integer"
+                },
+                "type" : "array"
+              },
+              "history" : {
+                "items" : {
+                  "properties" : {
+                    "at" : {
+                      "type" : "string"
+                    },
+                    "by" : {
+                      "type" : "string"
+                    },
+                    "commit" : {
+                      "type" : "string"
+                    },
+                    "end" : {
+                      "type" : "integer"
+                    },
+                    "line" : {
+                      "type" : "integer"
+                    },
+                    "pull" : {
+                      "type" : "integer"
+                    },
+                    "said" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [
+                    "commit",
+                    "said",
+                    "by",
+                    "at",
+                    "line",
+                    "end"
+                  ],
+                  "type" : "object"
+                },
+                "type" : "array"
+              },
+              "hunk" : {
+                "properties" : {
+                  "id" : {
+                    "type" : "integer"
+                  },
+                  "kind" : {
+                    "enum" : [
+                      "change",
+                      "anchored",
+                      "interdiff",
+                      "resolution",
+                      "final",
+                      "rest"
+                    ],
+                    "type" : "string"
+                  },
+                  "of" : {
+                    "type" : "integer"
+                  },
+                  "part" : {
+                    "type" : "integer"
+                  },
+                  "path" : {
+                    "type" : "string"
+                  },
+                  "role" : {
+                    "enum" : [
+                      "introduced",
+                      "changed",
+                      "removed",
+                      "anchored",
+                      "touched",
+                      "interdiff",
+                      "resolution"
+                    ],
+                    "type" : "string"
+                  },
+                  "step" : {
+                    "type" : "integer"
+                  },
+                  "text" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [
+                  "id",
+                  "kind",
+                  "path",
+                  "text"
+                ],
+                "type" : "object"
+              },
+              "said" : {
+                "items" : {
+                  "properties" : {
+                    "evidence" : {
+                      "type" : "integer"
+                    },
+                    "match" : {
+                      "enum" : [
+                        "path",
+                        "line",
+                        "commit",
+                        "symbol",
+                        "quote"
+                      ],
+                      "type" : "string"
+                    },
+                    "spread" : {
+                      "type" : "integer"
+                    },
+                    "text" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [
+                    "evidence",
+                    "match",
+                    "text"
+                  ],
+                  "type" : "object"
+                },
+                "type" : "array"
+              },
+              "shapedBy" : {
+                "items" : {
+                  "type" : "integer"
+                },
+                "type" : "array"
+              }
+            },
+            "required" : [
+              "hunk",
+              "shapedBy",
+              "decisions",
+              "base",
+              "said"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "path" : {
+          "type" : "string"
+        },
+        "said" : {
+          "items" : {
+            "properties" : {
+              "evidence" : {
+                "type" : "integer"
+              },
+              "match" : {
+                "enum" : [
+                  "path",
+                  "line",
+                  "commit",
+                  "symbol",
+                  "quote"
+                ],
+                "type" : "string"
+              },
+              "spread" : {
+                "type" : "integer"
+              },
+              "text" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "evidence",
+              "match",
+              "text"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "status" : {
+          "enum" : [
+            "added",
+            "modified",
+            "deleted",
+            "renamed"
+          ],
+          "type" : "string"
+        },
+        "steps" : {
+          "items" : {
+            "type" : "integer"
+          },
+          "type" : "array"
+        },
+        "was" : {
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "path",
+        "status",
+        "steps",
+        "hunks",
+        "evidence"
+      ],
+      "type" : "object"
+    },
+    "files" : {
+      "items" : {
+        "type" : "string"
+      },
+      "type" : "array"
+    },
+    "focus" : {
+      "properties" : {
+        "decision" : {
+          "type" : "integer"
+        },
+        "end" : {
+          "type" : "integer"
+        },
+        "found" : {
+          "type" : "boolean"
+        },
+        "hunk" : {
+          "type" : "integer"
+        },
+        "iteration" : {
+          "type" : "integer"
+        },
+        "line" : {
+          "type" : "integer"
+        },
+        "link" : {
+          "type" : "string"
+        },
+        "names" : {
+          "enum" : [
+            "pull",
+            "files",
+            "commits",
+            "checks",
+            "commit",
+            "review-comment",
+            "issue-comment",
+            "review",
+            "file-line",
+            "other"
+          ],
+          "type" : "string"
+        },
+        "path" : {
+          "type" : "string"
+        },
+        "side" : {
+          "enum" : [
+            "new",
+            "old"
+          ],
+          "type" : "string"
+        },
+        "step" : {
+          "type" : "integer"
+        }
+      },
+      "required" : [
+        "link",
+        "names",
+        "found"
+      ],
+      "type" : "object"
+    },
+    "gaps" : {
+      "items" : {
+        "properties" : {
+          "decisions" : {
+            "items" : {
+              "type" : "integer"
+            },
+            "type" : "array"
+          },
+          "hunks" : {
+            "items" : {
+              "type" : "integer"
+            },
+            "type" : "array"
+          },
+          "kind" : {
+            "enum" : [
+              "unserved",
+              "lost",
+              "rest-patch",
+              "resolution-time",
+              "run-unread",
+              "not-actions",
+              "deleted-edit",
+              "ghost",
+              "merge-unknown",
+              "base-rewritten",
+              "moved",
+              "differs",
+              "truncated",
+              "unstated",
+              "unanchored",
+              "anonymous"
+            ],
+            "type" : "string"
+          },
+          "looked" : {
+            "items" : {
+              "enum" : [
+                "commit",
+                "review",
+                "thread-comment",
+                "issue-comment",
+                "body",
+                "title",
+                "edit",
+                "event",
+                "check",
+                "status",
+                "run",
+                "git",
+                "issue"
+              ],
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "paths" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "records" : {
+            "items" : {
+              "enum" : [
+                "pull",
+                "commits",
+                "files",
+                "reviews",
+                "review-comments",
+                "issue-comments",
+                "header",
+                "timeline",
+                "timeline-rest",
+                "threads",
+                "edits",
+                "checks",
+                "unserved-commits"
+              ],
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "said" : {
+            "type" : "string"
+          },
+          "steps" : {
+            "items" : {
+              "type" : "integer"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [
+          "kind"
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "iteration" : {
+      "properties" : {
+        "base" : {
+          "type" : "string"
+        },
+        "commits" : {
+          "items" : {
+            "properties" : {
+              "commit" : {
+                "type" : "string"
+              },
+              "said" : {
+                "type" : "string"
+              },
+              "step" : {
+                "type" : "integer"
+              }
+            },
+            "required" : [
+              "step",
+              "commit",
+              "said"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "head" : {
+          "type" : "string"
+        },
+        "mergeBase" : {
+          "type" : "string"
+        },
+        "n" : {
+          "type" : "integer"
+        },
+        "rewrite" : {
+          "properties" : {
+            "after" : {
+              "type" : "string"
+            },
+            "at" : {
+              "type" : "string"
+            },
+            "before" : {
+              "type" : "string"
+            },
+            "by" : {
+              "type" : "string"
+            },
+            "interdiffs" : {
+              "items" : {
+                "properties" : {
+                  "id" : {
+                    "type" : "integer"
+                  },
+                  "kind" : {
+                    "enum" : [
+                      "change",
+                      "anchored",
+                      "interdiff",
+                      "resolution",
+                      "final",
+                      "rest"
+                    ],
+                    "type" : "string"
+                  },
+                  "of" : {
+                    "type" : "integer"
+                  },
+                  "part" : {
+                    "type" : "integer"
+                  },
+                  "path" : {
+                    "type" : "string"
+                  },
+                  "role" : {
+                    "enum" : [
+                      "introduced",
+                      "changed",
+                      "removed",
+                      "anchored",
+                      "touched",
+                      "interdiff",
+                      "resolution"
+                    ],
+                    "type" : "string"
+                  },
+                  "step" : {
+                    "type" : "integer"
+                  },
+                  "text" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [
+                  "id",
+                  "kind",
+                  "path",
+                  "text"
+                ],
+                "type" : "object"
+              },
+              "type" : "array"
+            },
+            "pairs" : {
+              "items" : {
+                "properties" : {
+                  "decision" : {
+                    "type" : "integer"
+                  },
+                  "mark" : {
+                    "enum" : [
+                      "same",
+                      "changed",
+                      "dropped",
+                      "added"
+                    ],
+                    "type" : "string"
+                  },
+                  "new" : {
+                    "type" : "string"
+                  },
+                  "old" : {
+                    "type" : "string"
+                  },
+                  "said" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [
+                  "mark",
+                  "said"
+                ],
+                "type" : "object"
+              },
+              "type" : "array"
+            },
+            "step" : {
+              "type" : "integer"
+            }
+          },
+          "required" : [
+            "step",
+            "at",
+            "pairs",
+            "interdiffs"
+          ],
+          "type" : "object"
+        },
+        "served" : {
+          "type" : "boolean"
+        },
+        "steps" : {
+          "items" : {
+            "properties" : {
+              "by" : {
+                "type" : "string"
+              },
+              "checks" : {
+                "enum" : [
+                  "success",
+                  "failure",
+                  "pending",
+                  "error",
+                  "none"
+                ],
+                "type" : "string"
+              },
+              "cut" : {
+                "type" : "integer"
+              },
+              "day" : {
+                "type" : "integer"
+              },
+              "id" : {
+                "type" : "integer"
+              },
+              "kind" : {
+                "enum" : [
+                  "opened",
+                  "commit",
+                  "force-push",
+                  "merge-in",
+                  "review",
+                  "comment",
+                  "title",
+                  "body",
+                  "base",
+                  "draft",
+                  "ready",
+                  "dismissed",
+                  "merged",
+                  "closed",
+                  "reopened",
+                  "request",
+                  "unrequest",
+                  "label",
+                  "unlabel",
+                  "assign",
+                  "unassign",
+                  "milestone",
+                  "demilestone",
+                  "reference",
+                  "commit-reference",
+                  "link",
+                  "unlink",
+                  "branch-deleted",
+                  "branch-restored",
+                  "base-push",
+                  "auto-merge",
+                  "auto-merge-off",
+                  "other"
+                ],
+                "type" : "string"
+              },
+              "n" : {
+                "type" : "integer"
+              },
+              "said" : {
+                "type" : "string"
+              },
+              "state" : {
+                "enum" : [
+                  "approved",
+                  "changes",
+                  "commented",
+                  "dismissed"
+                ],
+                "type" : "string"
+              },
+              "type" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "id",
+              "kind",
+              "day"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        }
+      },
+      "required" : [
+        "n",
+        "base",
+        "served",
+        "steps",
+        "commits"
+      ],
+      "type" : "object"
+    },
+    "iterations" : {
+      "items" : {
+        "properties" : {
+          "commits" : {
+            "type" : "integer"
+          },
+          "first" : {
+            "type" : "integer"
+          },
+          "head" : {
+            "type" : "string"
+          },
+          "last" : {
+            "type" : "integer"
+          },
+          "n" : {
+            "type" : "integer"
+          },
+          "rewrite" : {
+            "properties" : {
+              "added" : {
+                "type" : "integer"
+              },
+              "changed" : {
+                "type" : "integer"
+              },
+              "dropped" : {
+                "type" : "integer"
+              },
+              "same" : {
+                "type" : "integer"
+              },
+              "step" : {
+                "type" : "integer"
+              }
+            },
+            "required" : [
+              "step"
+            ],
+            "type" : "object"
+          },
+          "served" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [
+          "n",
+          "commits",
+          "served"
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "more" : {
+      "properties" : {
+        "of" : {
+          "type" : "integer"
+        },
+        "page" : {
+          "type" : "integer"
+        }
+      },
+      "required" : [
+        "page",
+        "of"
+      ],
+      "type" : "object"
+    },
+    "pull" : {
+      "properties" : {
+        "author" : {
+          "type" : "string"
+        },
+        "base" : {
+          "type" : "string"
+        },
+        "branch" : {
+          "type" : "string"
+        },
+        "closes" : {
+          "items" : {
+            "properties" : {
+              "basis" : {
+                "enum" : [
+                  "keyword",
+                  "linked"
+                ],
+                "type" : "string"
+              },
+              "number" : {
+                "type" : "integer"
+              },
+              "repository" : {
+                "type" : "string"
+              },
+              "said" : {
+                "type" : "string"
+              },
+              "state" : {
+                "type" : "string"
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "url" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "number",
+              "title",
+              "state"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "cut" : {
+          "type" : "integer"
+        },
+        "days" : {
+          "type" : "integer"
+        },
+        "draft" : {
+          "type" : "boolean"
+        },
+        "ended" : {
+          "properties" : {
+            "at" : {
+              "type" : "string"
+            },
+            "by" : {
+              "type" : "string"
+            },
+            "commit" : {
+              "type" : "string"
+            },
+            "how" : {
+              "enum" : [
+                "merged",
+                "squashed",
+                "rebased",
+                "unknown",
+                "closed"
+              ],
+              "type" : "string"
+            }
+          },
+          "required" : [
+            "at",
+            "how"
+          ],
+          "type" : "object"
+        },
+        "opened" : {
+          "type" : "string"
+        },
+        "read" : {
+          "properties" : {
+            "as" : {
+              "enum" : [
+                "gh",
+                "token",
+                "anonymous"
+              ],
+              "type" : "string"
+            },
+            "user" : {
+              "type" : "string"
+            },
+            "visibility" : {
+              "enum" : [
+                "public",
+                "private",
+                "internal"
+              ],
+              "type" : "string"
+            }
+          },
+          "required" : [
+            "as"
+          ],
+          "type" : "object"
+        },
+        "said" : {
+          "type" : "string"
+        },
+        "size" : {
+          "properties" : {
+            "additions" : {
+              "type" : "integer"
+            },
+            "commits" : {
+              "type" : "integer"
+            },
+            "deletions" : {
+              "type" : "integer"
+            },
+            "files" : {
+              "type" : "integer"
+            }
+          },
+          "required" : [
+            "commits",
+            "files",
+            "additions",
+            "deletions"
+          ],
+          "type" : "object"
+        },
+        "state" : {
+          "enum" : [
+            "open",
+            "closed",
+            "merged"
+          ],
+          "type" : "string"
+        },
+        "title" : {
+          "type" : "string"
+        },
+        "url" : {
+          "type" : "string"
+        },
+        "viewer" : {
+          "properties" : {
+            "login" : {
+              "type" : "string"
+            },
+            "roles" : {
+              "items" : {
+                "enum" : [
+                  "author",
+                  "reviewer",
+                  "commenter",
+                  "requested",
+                  "assignee",
+                  "merger"
+                ],
+                "type" : "string"
+              },
+              "type" : "array"
+            }
+          },
+          "required" : [
+            "login",
+            "roles"
+          ],
+          "type" : "object"
+        }
+      },
+      "required" : [
+        "url",
+        "title",
+        "state",
+        "draft",
+        "base",
+        "branch",
+        "opened",
+        "days",
+        "size",
+        "said",
+        "read",
+        "closes"
+      ],
+      "type" : "object"
+    },
+    "step" : {
+      "properties" : {
+        "at" : {
+          "type" : "string"
+        },
+        "author" : {
+          "type" : "string"
+        },
+        "basis" : {
+          "enum" : [
+            "host",
+            "committed"
+          ],
+          "type" : "string"
+        },
+        "by" : {
+          "type" : "string"
+        },
+        "checks" : {
+          "items" : {
+            "properties" : {
+              "at" : {
+                "type" : "string"
+              },
+              "name" : {
+                "type" : "string"
+              },
+              "run" : {
+                "type" : "integer"
+              },
+              "source" : {
+                "type" : "string"
+              },
+              "state" : {
+                "enum" : [
+                  "success",
+                  "failure",
+                  "cancelled",
+                  "timed-out",
+                  "skipped",
+                  "neutral",
+                  "action-required",
+                  "startup-failure",
+                  "stale",
+                  "pending",
+                  "error"
+                ],
+                "type" : "string"
+              },
+              "url" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "name",
+              "state",
+              "source"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "closes" : {
+          "items" : {
+            "properties" : {
+              "basis" : {
+                "enum" : [
+                  "keyword",
+                  "linked"
+                ],
+                "type" : "string"
+              },
+              "number" : {
+                "type" : "integer"
+              },
+              "repository" : {
+                "type" : "string"
+              },
+              "said" : {
+                "type" : "string"
+              },
+              "state" : {
+                "type" : "string"
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "url" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "number",
+              "title",
+              "state"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "comments" : {
+          "items" : {
+            "properties" : {
+              "decision" : {
+                "type" : "integer"
+              },
+              "end" : {
+                "type" : "integer"
+              },
+              "hunk" : {
+                "type" : "integer"
+              },
+              "line" : {
+                "type" : "integer"
+              },
+              "path" : {
+                "type" : "string"
+              },
+              "reply" : {
+                "type" : "boolean"
+              },
+              "said" : {
+                "type" : "string"
+              },
+              "side" : {
+                "enum" : [
+                  "new",
+                  "old"
+                ],
+                "type" : "string"
+              },
+              "url" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "path",
+              "side",
+              "said",
+              "url",
+              "hunk"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "commit" : {
+          "type" : "string"
+        },
+        "decisions" : {
+          "items" : {
+            "type" : "integer"
+          },
+          "type" : "array"
+        },
+        "edits" : {
+          "items" : {
+            "properties" : {
+              "at" : {
+                "type" : "string"
+              },
+              "by" : {
+                "type" : "string"
+              },
+              "deleted" : {
+                "type" : "boolean"
+              },
+              "diff" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "at",
+              "diff"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "follows" : {
+          "items" : {
+            "type" : "integer"
+          },
+          "type" : "array"
+        },
+        "hunks" : {
+          "items" : {
+            "properties" : {
+              "id" : {
+                "type" : "integer"
+              },
+              "kind" : {
+                "enum" : [
+                  "change",
+                  "anchored",
+                  "interdiff",
+                  "resolution",
+                  "final",
+                  "rest"
+                ],
+                "type" : "string"
+              },
+              "of" : {
+                "type" : "integer"
+              },
+              "part" : {
+                "type" : "integer"
+              },
+              "path" : {
+                "type" : "string"
+              },
+              "role" : {
+                "enum" : [
+                  "introduced",
+                  "changed",
+                  "removed",
+                  "anchored",
+                  "touched",
+                  "interdiff",
+                  "resolution"
+                ],
+                "type" : "string"
+              },
+              "step" : {
+                "type" : "integer"
+              },
+              "text" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "id",
+              "kind",
+              "path",
+              "text"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "id" : {
+          "type" : "integer"
+        },
+        "iteration" : {
+          "type" : "integer"
+        },
+        "kind" : {
+          "enum" : [
+            "opened",
+            "commit",
+            "force-push",
+            "merge-in",
+            "review",
+            "comment",
+            "title",
+            "body",
+            "base",
+            "draft",
+            "ready",
+            "dismissed",
+            "merged",
+            "closed",
+            "reopened",
+            "request",
+            "unrequest",
+            "label",
+            "unlabel",
+            "assign",
+            "unassign",
+            "milestone",
+            "demilestone",
+            "reference",
+            "commit-reference",
+            "link",
+            "unlink",
+            "branch-deleted",
+            "branch-restored",
+            "base-push",
+            "auto-merge",
+            "auto-merge-off",
+            "other"
+          ],
+          "type" : "string"
+        },
+        "mentions" : {
+          "items" : {
+            "properties" : {
+              "hunk" : {
+                "type" : "integer"
+              },
+              "match" : {
+                "enum" : [
+                  "path",
+                  "line",
+                  "commit",
+                  "symbol",
+                  "quote"
+                ],
+                "type" : "string"
+              },
+              "path" : {
+                "type" : "string"
+              },
+              "spread" : {
+                "type" : "integer"
+              },
+              "step" : {
+                "type" : "integer"
+              },
+              "text" : {
+                "type" : "string"
+              }
+            },
+            "required" : [
+              "match",
+              "text"
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "parents" : {
+          "items" : {
+            "type" : "string"
+          },
+          "type" : "array"
+        },
+        "said" : {
+          "type" : "string"
+        },
+        "saidPart" : {
+          "properties" : {
+            "of" : {
+              "type" : "integer"
+            },
+            "part" : {
+              "type" : "integer"
+            }
+          },
+          "required" : [
+            "part",
+            "of"
+          ],
+          "type" : "object"
+        },
+        "source" : {
+          "properties" : {
+            "kind" : {
+              "enum" : [
+                "commit",
+                "review",
+                "thread-comment",
+                "issue-comment",
+                "body",
+                "title",
+                "edit",
+                "event",
+                "check",
+                "status",
+                "run",
+                "git",
+                "issue"
+              ],
+              "type" : "string"
+            },
+            "read" : {
+              "type" : "string"
+            },
+            "ref" : {
+              "type" : "string"
+            },
+            "url" : {
+              "type" : "string"
+            }
+          },
+          "required" : [
+            "kind",
+            "ref"
+          ],
+          "type" : "object"
+        },
+        "state" : {
+          "enum" : [
+            "approved",
+            "changes",
+            "commented",
+            "dismissed"
+          ],
+          "type" : "string"
+        },
+        "was" : {
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "id",
+        "kind",
+        "at",
+        "basis",
+        "iteration",
+        "source",
+        "hunks",
+        "decisions"
+      ],
+      "type" : "object"
+    },
+    "steps" : {
+      "items" : {
+        "properties" : {
+          "by" : {
+            "type" : "string"
+          },
+          "checks" : {
+            "enum" : [
+              "success",
+              "failure",
+              "pending",
+              "error",
+              "none"
+            ],
+            "type" : "string"
+          },
+          "cut" : {
+            "type" : "integer"
+          },
+          "day" : {
+            "type" : "integer"
+          },
+          "id" : {
+            "type" : "integer"
+          },
+          "kind" : {
+            "enum" : [
+              "opened",
+              "commit",
+              "force-push",
+              "merge-in",
+              "review",
+              "comment",
+              "title",
+              "body",
+              "base",
+              "draft",
+              "ready",
+              "dismissed",
+              "merged",
+              "closed",
+              "reopened",
+              "request",
+              "unrequest",
+              "label",
+              "unlabel",
+              "assign",
+              "unassign",
+              "milestone",
+              "demilestone",
+              "reference",
+              "commit-reference",
+              "link",
+              "unlink",
+              "branch-deleted",
+              "branch-restored",
+              "base-push",
+              "auto-merge",
+              "auto-merge-off",
+              "other"
+            ],
+            "type" : "string"
+          },
+          "n" : {
+            "type" : "integer"
+          },
+          "said" : {
+            "type" : "string"
+          },
+          "state" : {
+            "enum" : [
+              "approved",
+              "changes",
+              "commented",
+              "dismissed"
+            ],
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          }
+        },
+        "required" : [
+          "id",
+          "kind",
+          "day"
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "trail" : {
+      "properties" : {
+        "counts" : {
+          "properties" : {
+            "decisions" : {
+              "type" : "integer"
+            },
+            "evidence" : {
+              "type" : "integer"
+            },
+            "files" : {
+              "type" : "integer"
+            },
+            "hunks" : {
+              "type" : "integer"
+            },
+            "minor" : {
+              "type" : "integer"
+            },
+            "steps" : {
+              "type" : "integer"
+            }
+          },
+          "required" : [
+            "steps",
+            "minor",
+            "decisions",
+            "files",
+            "hunks",
+            "evidence"
+          ],
+          "type" : "object"
+        },
+        "head" : {
+          "type" : "string"
+        },
+        "id" : {
+          "type" : "string"
+        },
+        "number" : {
+          "type" : "integer"
+        },
+        "repository" : {
+          "type" : "string"
+        },
+        "updated" : {
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "id",
+        "repository",
+        "number",
+        "head",
+        "updated",
+        "counts"
+      ],
+      "type" : "object"
+    }
+  },
+  "required" : [
+
+  ],
+  "title" : "What prreview answers (granite-answer/1)",
+  "type" : "object"
+}

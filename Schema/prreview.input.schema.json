@@ -1,0 +1,63 @@
+{
+  "$id" : "https://github.com/rao-craft/PRReviewAgent/blob/main/Schema/prreview.input.schema.json",
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "description" : "Every field a call to prreview may give; `directory` is Craft's, never the model's.",
+  "properties" : {
+    "action" : {
+      "description" : "what to read; left out, the phase's default",
+      "enum" : [
+        "trail",
+        "step",
+        "decision",
+        "file",
+        "iteration"
+      ],
+      "type" : "string"
+    },
+    "decision" : {
+      "description" : "a decision's id in the trail",
+      "type" : "integer"
+    },
+    "depth" : {
+      "description" : "for `file`: how many earlier commits of the base to read for each replaced range (`git log -L`); left out, none",
+      "type" : "integer"
+    },
+    "iteration" : {
+      "description" : "an iteration's number in the trail",
+      "type" : "integer"
+    },
+    "number" : {
+      "description" : "the pull request's number; left out with no `url`, the open pull request of the folder's branch",
+      "type" : "integer"
+    },
+    "page" : {
+      "description" : "the page `more` names",
+      "type" : "integer"
+    },
+    "path" : {
+      "description" : "a file of the final diff, as `files` lists it",
+      "type" : "string"
+    },
+    "repository" : {
+      "description" : "`owner/name` on GitHub, with `number`; left out, the folder's remote",
+      "type" : "string"
+    },
+    "step" : {
+      "description" : "a step's id in the trail",
+      "type" : "integer"
+    },
+    "trail" : {
+      "description" : "`trail.id` from an earlier answer: read from that kept trail, with nothing fetched",
+      "type" : "string"
+    },
+    "url" : {
+      "description" : "the pull request's link on github.com (`https://github.com/owner/name/pull/7`, with any tail such as `/files` or `#discussion_r…`), or `owner/name#7`; it is read whatever the folder is, and a tail or fragment that names a commit, a file line, a review or a comment is answered as `focus`",
+      "type" : "string"
+    }
+  },
+  "required" : [
+
+  ],
+  "title" : "What prreview takes (craft-agent/1)",
+  "type" : "object"
+}

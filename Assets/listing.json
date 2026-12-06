@@ -1,0 +1,16 @@
+{
+  "category" : "developer",
+  "keywords" : [
+    "pull request",
+    "github",
+    "code review",
+    "history",
+    "range-diff"
+  ],
+  "license" : "MIT",
+  "name" : "PRReview",
+  "platforms" : [
+    "macOS 26"
+  ],
+  "tagline" : "A pull request's whole history as evidence: every iteration, review, thread, edit and check, each quoted from its source."
+}

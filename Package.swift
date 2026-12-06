@@ -13,15 +13,29 @@ let package = Package(
     name: "PRReviewAgent",
     platforms: [.macOS("26.0")],
     products: [
+        .library(name: "PRReviewAgent", targets: ["PRReviewAgent"]),
         .library(name: "PRReviewCore", targets: ["PRReviewCore"]),
+    ],
+    dependencies: [
+        // PIN: GRANITE AT A REVISION (2026-12-06). An installer resolves the runner afresh, so a branch would build
+        //      whatever Granite's main is that day; this is the Granite (declared actions, `needs`) it is tested against,
+        //      the one its sibling agents pin.
+        .package(url: "https://github.com/riteshpakala/Granite.git", revision: "37777b76273e3d859389f639f18f9d8716f211ae"),
     ],
     targets: [
         // The machinery, extractable on its own: the link, the records, the trail, the pages. No Granite, no UI.
         .target(name: "PRReviewCore", swiftSettings: [.swiftLanguageMode(.v6)]),
+        .target(name: "PRReviewAgent",
+                dependencies: ["PRReviewCore", .product(name: "GraniteAgents", package: "Granite")],
+                swiftSettings: [.swiftLanguageMode(.v6)]),
         // The fixture repository, the fake `history` and the tripwire, shared by both suites; no product.
         .target(name: "PRReviewTestSupport", dependencies: ["PRReviewCore"], path: "Tests/PRReviewTestSupport",
                 swiftSettings: [.swiftLanguageMode(.v6)]),
         .testTarget(name: "PRReviewCoreTests", dependencies: ["PRReviewCore", "PRReviewTestSupport"],
+                    swiftSettings: [.swiftLanguageMode(.v6)]),
+        .testTarget(name: "PRReviewAgentTests",
+                    dependencies: ["PRReviewAgent", "PRReviewCore", "PRReviewTestSupport",
+                                   .product(name: "GraniteAgents", package: "Granite")],
                     swiftSettings: [.swiftLanguageMode(.v6)]),
     ]
 )
