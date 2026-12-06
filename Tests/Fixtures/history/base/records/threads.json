@@ -1,0 +1,66 @@
+[
+ {
+  "comments": {
+   "nodes": [
+    {
+     "databaseId": 101
+    }
+   ]
+  },
+  "diffSide": "RIGHT",
+  "id": "PRRT_1",
+  "isOutdated": true,
+  "isResolved": true,
+  "line": null,
+  "originalLine": 14,
+  "originalStartLine": null,
+  "path": "src/reader.swift",
+  "resolvedBy": {
+   "login": "dev-two"
+  },
+  "startLine": null,
+  "subjectType": "LINE"
+ },
+ {
+  "comments": {
+   "nodes": [
+    {
+     "databaseId": 103
+    }
+   ]
+  },
+  "diffSide": "RIGHT",
+  "id": "PRRT_2",
+  "isOutdated": true,
+  "isResolved": true,
+  "line": null,
+  "originalLine": 29,
+  "originalStartLine": null,
+  "path": "src/entries.swift",
+  "resolvedBy": {
+   "login": "dev-three"
+  },
+  "startLine": null,
+  "subjectType": "LINE"
+ },
+ {
+  "comments": {
+   "nodes": [
+    {
+     "databaseId": 104
+    }
+   ]
+  },
+  "diffSide": "RIGHT",
+  "id": "PRRT_3",
+  "isOutdated": false,
+  "isResolved": false,
+  "line": 11,
+  "originalLine": 11,
+  "originalStartLine": null,
+  "path": "src/reader.swift",
+  "resolvedBy": null,
+  "startLine": null,
+  "subjectType": "LINE"
+ }
+]

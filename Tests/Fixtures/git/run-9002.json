@@ -1,0 +1,20 @@
+{
+ "action": "runs",
+ "log": "EntryParser counts 3 entries, expected 4\n##[error]Process completed with exit code 1.",
+ "run": {
+  "conclusion": "failure",
+  "id": 9002,
+  "jobs": [
+   {
+    "conclusion": "failure",
+    "failedSteps": [
+     "Run tests"
+    ],
+    "name": "test"
+   }
+  ],
+  "status": "completed",
+  "url": "https://github.com/harbor/tidebook/actions/runs/9002",
+  "workflow": "CI"
+ }
+}

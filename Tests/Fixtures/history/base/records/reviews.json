@@ -1,0 +1,46 @@
+[
+ {
+  "body": "The mmap path keeps the whole file in memory on small boxes; read it in batches.",
+  "commit_id": "@a3@",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#pullrequestreview-301",
+  "id": 301,
+  "state": "CHANGES_REQUESTED",
+  "submitted_at": "2026-03-01T11:00:00Z",
+  "user": {
+   "login": "dev-two"
+  }
+ },
+ {
+  "body": "",
+  "commit_id": "@a3@",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#pullrequestreview-302",
+  "id": 302,
+  "state": "COMMENTED",
+  "submitted_at": "2026-03-01T11:30:00Z",
+  "user": {
+   "login": "dev-one"
+  }
+ },
+ {
+  "body": "Two notes on the parser.",
+  "commit_id": "@b5@",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#pullrequestreview-303",
+  "id": 303,
+  "state": "COMMENTED",
+  "submitted_at": "2026-03-01T14:00:00Z",
+  "user": {
+   "login": "dev-three"
+  }
+ },
+ {
+  "body": "Batches look right; @b6:7@ will move the count.",
+  "commit_id": "@mi@",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#pullrequestreview-304",
+  "id": 304,
+  "state": "APPROVED",
+  "submitted_at": "2026-03-02T11:30:00Z",
+  "user": {
+   "login": "dev-two"
+  }
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "action": "status",
+ "folder": {
+  "branch": "batch-reads"
+ },
+ "host": "gitlab",
+ "repository": "harbor/tidebook"
+}

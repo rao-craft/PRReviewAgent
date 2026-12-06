@@ -1,0 +1,12 @@
+{
+ "action": "list",
+ "pulls": [
+  {
+   "base": "main",
+   "head": "batch-reads",
+   "number": 7,
+   "title": "Read tides in batches",
+   "url": "https://github.com/harbor/tidebook/pull/7"
+  }
+ ]
+}

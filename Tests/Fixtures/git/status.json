@@ -1,0 +1,9 @@
+{
+ "action": "status",
+ "folder": {
+  "branch": "batch-reads",
+  "path": "@work@"
+ },
+ "host": "github",
+ "repository": "harbor/tidebook"
+}

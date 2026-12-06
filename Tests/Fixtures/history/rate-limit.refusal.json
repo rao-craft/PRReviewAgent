@@ -1,0 +1,6 @@
+{
+ "kind": "reach",
+ "reasons": [
+  "GitHub's rate limit stopped `history` at checks, page 1, read anonymously: 0 of 60 left, resetting at 2026-03-03T10:00:00Z. Call again after that. Signed in (`login`, or a GH_TOKEN the host holds), the limit is 5,000 an hour."
+ ]
+}

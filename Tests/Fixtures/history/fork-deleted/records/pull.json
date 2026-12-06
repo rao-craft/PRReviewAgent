@@ -1,0 +1,38 @@
+{
+ "additions": 28,
+ "base": {
+  "ref": "main",
+  "repo": {
+   "full_name": "harbor/tidebook",
+   "private": false,
+   "visibility": "public"
+  },
+  "sha": "@m5@"
+ },
+ "body": "Closes #5.\n\nReads the tide file in batches of 64 entries, so memory stays flat on small boxes.\n\n```\n        while let batch = try file.read(upToCount: 64 * Entry.size) {\n```\nThe count is written in `footer.entryCount` now; see `src/entries.swift`.",
+ "changed_files": 3,
+ "closed_at": "2026-03-03T09:00:30Z",
+ "commits": 7,
+ "created_at": "2026-03-01T10:20:00Z",
+ "deletions": 3,
+ "draft": false,
+ "head": {
+  "ref": "batch-reads",
+  "repo": null,
+  "sha": "@b6@"
+ },
+ "html_url": "https://github.com/harbor/tidebook/pull/7",
+ "merge_commit_sha": "@s1@",
+ "merged": true,
+ "merged_at": "2026-03-03T09:00:30Z",
+ "merged_by": {
+  "login": "dev-two"
+ },
+ "number": 7,
+ "state": "closed",
+ "title": "Read tides in batches",
+ "updated_at": "2026-03-03T09:01:00Z",
+ "user": {
+  "login": "dev-one"
+ }
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# A tripwire: prreview never runs this tool. It logs the call and fails.
+echo "$0 $*" >> "${PRREVIEW_TRIPWIRE:-/dev/null}"
+echo "tripwire: $0 was run" >&2
+exit 1

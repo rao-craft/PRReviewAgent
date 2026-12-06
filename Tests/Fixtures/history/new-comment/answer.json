@@ -1,0 +1,220 @@
+{
+ "action": "history",
+ "expected": [],
+ "history": {
+  "access": {
+   "as": "gh",
+   "read": true,
+   "tried": [
+    {
+     "as": "gh",
+     "status": 200,
+     "user": "dev-one"
+    }
+   ],
+   "user": "dev-one",
+   "visibility": "public"
+  },
+  "fetched": [
+   {
+    "as": "head",
+    "ref": "refs/history/7/head",
+    "sha": "@b6@"
+   },
+   {
+    "as": "base",
+    "ref": "refs/history/7/base",
+    "sha": "@s1@"
+   },
+   {
+    "as": "base-sha",
+    "ref": "refs/history/7/seen/@m5@",
+    "sha": "@m5@"
+   },
+   {
+    "as": "merge",
+    "ref": "refs/history/7/seen/@s1@",
+    "sha": "@s1@"
+   },
+   {
+    "as": "after",
+    "ref": "refs/history/7/seen/@a3@",
+    "sha": "@a3@"
+   },
+   {
+    "as": "before",
+    "ref": "refs/history/7/seen/@a3@",
+    "sha": "@a3@"
+   },
+   {
+    "as": "after",
+    "ref": "refs/history/7/seen/@b5@",
+    "sha": "@b5@"
+   }
+  ],
+  "format": "git-history/1",
+  "into": "@into@",
+  "number": 7,
+  "pull": {
+   "author": "dev-one",
+   "base": {
+    "ref": "main",
+    "sha": "@m5@"
+   },
+   "closed": {
+    "at": "2026-03-03T09:00:30Z"
+   },
+   "created": "2026-03-01T10:20:00Z",
+   "head": {
+    "ref": "batch-reads",
+    "repository": "harbor/tidebook",
+    "sha": "@b6@"
+   },
+   "merged": {
+    "at": "2026-03-03T09:00:30Z",
+    "by": "dev-two",
+    "kind": "squash",
+    "sha": "@s1@"
+   },
+   "state": "merged",
+   "title": "Read tides in batches",
+   "updated": "2026-03-03T10:00:00Z"
+  },
+  "rate": {
+   "core": {
+    "limit": 5000,
+    "remaining": 4980,
+    "reset": "2026-03-03T10:00:00Z"
+   },
+   "graphql": {
+    "cost": 6,
+    "limit": 5000,
+    "remaining": 4990,
+    "reset": "2026-03-03T10:00:00Z"
+   }
+  },
+  "records": [
+   {
+    "complete": true,
+    "count": 1,
+    "name": "pull",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/pull.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 7,
+    "name": "commits",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/commits.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 3,
+    "name": "files",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/files.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 4,
+    "name": "reviews",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/reviews.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 4,
+    "name": "review-comments",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/review-comments.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 2,
+    "name": "issue-comments",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/issue-comments.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 1,
+    "name": "header",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/header.json",
+    "source": "graphql"
+   },
+   {
+    "complete": true,
+    "count": 25,
+    "name": "timeline",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/timeline.json",
+    "source": "graphql"
+   },
+   {
+    "complete": true,
+    "count": 3,
+    "name": "threads",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/threads.json",
+    "source": "graphql"
+   },
+   {
+    "complete": true,
+    "count": 1,
+    "name": "edits",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/edits.json",
+    "source": "graphql"
+   },
+   {
+    "complete": true,
+    "count": 11,
+    "name": "checks",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/checks.json",
+    "source": "rest"
+   },
+   {
+    "complete": true,
+    "count": 1,
+    "name": "unserved-commits",
+    "pages": 1,
+    "path": "@into@/harbor/tidebook/pull/7/records/unserved-commits.json",
+    "source": "rest"
+   }
+  ],
+  "store": {
+   "base": "refs/history/7/base",
+   "head": "refs/history/7/head",
+   "path": "@into@/harbor/tidebook.git",
+   "seen": "refs/history/7/seen/"
+  },
+  "unfetched": [
+   {
+    "as": "before",
+    "said": "fatal: remote error: upload-pack: not our ref 1111111111111111111111111111111111111111",
+    "sha": "1111111111111111111111111111111111111111",
+    "why": "not-served"
+   }
+  ],
+  "unread": [],
+  "url": "https://github.com/harbor/tidebook/pull/7"
+ },
+ "host": "github",
+ "interactions": [],
+ "made": [],
+ "notes": [
+  "Read harbor/tidebook#7 as dev-one through gh: 12 records, 1 not served by GitHub."
+ ],
+ "paths": [],
+ "problems": [],
+ "repository": "harbor/tidebook"
+}

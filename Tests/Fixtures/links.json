@@ -1,0 +1,174 @@
+{
+ "accepted": [
+  {
+   "fragment": null,
+   "given": "https://github.com/harbor/tidebook/pull/7",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": null,
+   "given": "http://www.github.com/harbor/tidebook/pull/7/",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": null,
+   "given": "github.com/harbor/tidebook/pull/7/files",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "files"
+  },
+  {
+   "fragment": "diff-a39647c928cf92d6577e42aa4ac64e0cf160519ffda8196b1521bfe1e363703bR14",
+   "given": "https://github.com/harbor/tidebook/pull/7/files?w=1#diff-a39647c928cf92d6577e42aa4ac64e0cf160519ffda8196b1521bfe1e363703bR14",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "files"
+  },
+  {
+   "fragment": "diff-a39647c928cf92d6577e42aa4ac64e0cf160519ffda8196b1521bfe1e363703bL10-L12",
+   "given": "https://github.com/harbor/tidebook/pull/7/files#diff-a39647c928cf92d6577e42aa4ac64e0cf160519ffda8196b1521bfe1e363703bL10-L12",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "files"
+  },
+  {
+   "fragment": null,
+   "given": "https://github.com/harbor/tidebook/pull/7/commits",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "commits"
+  },
+  {
+   "fragment": null,
+   "given": "https://github.com/harbor/tidebook/pull/7/commits/@a1@",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "commits/@a1@"
+  },
+  {
+   "fragment": null,
+   "given": "https://github.com/harbor/tidebook/pull/7/files/@b2:7@..@b6:7@",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "files/@b2:7@..@b6:7@"
+  },
+  {
+   "fragment": null,
+   "given": "https://github.com/harbor/tidebook/pull/7/checks",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": "checks"
+  },
+  {
+   "fragment": "discussion_r101",
+   "given": "https://github.com/harbor/tidebook/pull/7#discussion_r101",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": "issuecomment-202",
+   "given": "https://github.com/harbor/tidebook/pull/7#issuecomment-202",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": "pullrequestreview-303",
+   "given": "https://github.com/harbor/tidebook/pull/7#pullrequestreview-303",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": null,
+   "given": "<https://github.com/harbor/tidebook/pull/7>",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": null,
+   "given": "HTTPS://GitHub.com/Harbor/Tidebook/pull/7",
+   "name": "Tidebook",
+   "number": 7,
+   "owner": "Harbor",
+   "tail": null
+  },
+  {
+   "fragment": null,
+   "given": "harbor/tidebook.git#7",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  },
+  {
+   "fragment": null,
+   "given": "harbor/tidebook#7",
+   "name": "tidebook",
+   "number": 7,
+   "owner": "harbor",
+   "tail": null
+  }
+ ],
+ "refused": [
+  {
+   "given": "https://gitlab.com/harbor/tidebook/-/merge_requests/7",
+   "kind": "call"
+  },
+  {
+   "given": "https://github.example.com/harbor/tidebook/pull/7",
+   "kind": "call"
+  },
+  {
+   "given": "https://api.github.com/repos/harbor/tidebook/pulls/7",
+   "kind": "call"
+  },
+  {
+   "given": "https://github.com/harbor/tidebook/issues/7",
+   "kind": "input"
+  },
+  {
+   "given": "https://github.com/harbor/tidebook/pull/0",
+   "kind": "input"
+  },
+  {
+   "given": "https://github.com/harbor/../pull/7",
+   "kind": "input"
+  },
+  {
+   "given": "harbor#7",
+   "kind": "input"
+  },
+  {
+   "given": "#7",
+   "kind": "input"
+  },
+  {
+   "given": "7",
+   "kind": "input"
+  },
+  {
+   "given": "ftp://github.com/harbor/tidebook/pull/7",
+   "kind": "input"
+  }
+ ]
+}

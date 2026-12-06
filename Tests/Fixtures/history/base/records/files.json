@@ -1,0 +1,20 @@
+[
+ {
+  "additions": 1,
+  "deletions": 1,
+  "filename": "README.md",
+  "status": "modified"
+ },
+ {
+  "additions": 12,
+  "deletions": 0,
+  "filename": "src/entries.swift",
+  "status": "modified"
+ },
+ {
+  "additions": 15,
+  "deletions": 2,
+  "filename": "src/reader.swift",
+  "status": "modified"
+ }
+]

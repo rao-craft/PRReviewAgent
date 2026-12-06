@@ -1,0 +1,44 @@
+{
+ "action": "history",
+ "expected": [],
+ "history": {
+  "access": {
+   "read": false,
+   "reason": "token-refused",
+   "tried": [
+    {
+     "as": "gh",
+     "skipped": "signed-out"
+    },
+    {
+     "as": "token",
+     "status": 401
+    },
+    {
+     "as": "anonymous",
+     "status": 404
+    }
+   ]
+  },
+  "format": "git-history/1",
+  "into": "@into@",
+  "number": 7,
+  "url": "https://github.com/harbor/tidebook/pull/7"
+ },
+ "host": "github",
+ "interactions": [
+  {
+   "kind": "secret",
+   "name": "GH_TOKEN"
+  }
+ ],
+ "made": [],
+ "notes": [],
+ "paths": [],
+ "problems": [],
+ "repository": "harbor/tidebook",
+ "signin": {
+  "secret": "GH_TOKEN",
+  "state": "asked"
+ }
+}

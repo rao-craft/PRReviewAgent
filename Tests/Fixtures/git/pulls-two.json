@@ -1,0 +1,17 @@
+{
+ "action": "list",
+ "pulls": [
+  {
+   "base": "main",
+   "head": "batch-reads",
+   "number": 7,
+   "title": "Read tides in batches"
+  },
+  {
+   "base": "release",
+   "head": "batch-reads",
+   "number": 8,
+   "title": "Batch the writer too"
+  }
+ ]
+}

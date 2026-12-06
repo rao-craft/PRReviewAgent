@@ -1,0 +1,6 @@
+{
+ "kind": "call",
+ "reasons": [
+  "The folder is not a git repository: run `git init`, or open a repository."
+ ]
+}

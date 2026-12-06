@@ -1,0 +1,70 @@
+{
+ "author": {
+  "login": "dev-one"
+ },
+ "body": "Closes #5.\n\nReads the tide file in batches of 64 entries, so memory stays flat on small boxes.\n\n```\n        while let batch = try file.read(upToCount: 64 * Entry.size) {\n```\nThe count is written in `footer.entryCount` now; see `src/entries.swift`.",
+ "closingIssuesReferences": {
+  "nodes": [
+   {
+    "body": "Reading a 2 GB archive runs out of memory on small boxes.",
+    "number": 5,
+    "repository": {
+     "nameWithOwner": "harbor/tidebook"
+    },
+    "state": "CLOSED",
+    "title": "Large tide archives run out of memory",
+    "url": "https://github.com/harbor/tidebook/issues/5"
+   },
+   {
+    "body": "Track readers that must fit in 512 MB.",
+    "number": 9,
+    "repository": {
+     "nameWithOwner": "harbor/tidebook"
+    },
+    "state": "OPEN",
+    "title": "Readers on small boxes",
+    "url": "https://github.com/harbor/tidebook/issues/9"
+   }
+  ],
+  "totalCount": 2
+ },
+ "createdAt": "2026-03-01T10:20:00Z",
+ "id": "PR_7",
+ "title": "Read tides in batches",
+ "url": "https://github.com/harbor/tidebook/pull/7",
+ "userContentEdits": {
+  "nodes": [
+   {
+    "createdAt": "2026-03-02T12:45:00Z",
+    "deletedAt": null,
+    "diff": "Closes #5.\n\nReads the tide file in batches of 64 entries, so memory stays flat on small boxes.\n\n```\n        while let batch = try file.read(upToCount: 64 * Entry.size) {\n```\nThe count is written in `footer.entryCount` now; see `src/entries.swift`.",
+    "editedAt": "2026-03-02T12:45:00Z",
+    "editor": {
+     "login": "dev-one"
+    },
+    "id": "UCE_3"
+   },
+   {
+    "createdAt": "2026-03-02T12:40:00Z",
+    "deletedAt": null,
+    "diff": "Closes #5.\n\nReads the tide file in batches of 64 entries, so memory stays flat on small boxes.",
+    "editedAt": "2026-03-02T12:40:00Z",
+    "editor": {
+     "login": "dev-one"
+    },
+    "id": "UCE_2"
+   },
+   {
+    "createdAt": "2026-03-01T10:20:00Z",
+    "deletedAt": null,
+    "diff": "Closes #5.\n\nReads the tide file with mmap, so a large archive is read once.",
+    "editedAt": "2026-03-01T10:20:00Z",
+    "editor": {
+     "login": "dev-one"
+    },
+    "id": "UCE_1"
+   }
+  ],
+  "totalCount": 3
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "kind": "reach",
+ "reasons": [
+  "GitHub is out of reach while reading the run's log (Could not resolve host: github.com). Try again when the network answers."
+ ]
+}

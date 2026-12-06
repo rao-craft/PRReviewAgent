@@ -1,0 +1,94 @@
+[
+ {
+  "body": "Mapping with `mapWholeFile` here holds the whole archive at once.",
+  "commit_id": "@b6@",
+  "created_at": "2026-03-01T11:00:00Z",
+  "diff_hunk": "@@ -7,5 +7,18 @@ struct TideReader {\n     var station = \"\"\n \n     func entries() throws -> [Entry] {\n-        let data = try Data(contentsOf: URL(fileURLWithPath: path))  // the whole file\n-        return parse(data)  // the station header first\n+        let handle = try FileHandle(forReadingFrom: URL(fileURLWithPath: path))\n+        let mapped = try handle.mapWholeFile()  // mmap the tide file\n+        let mappedText = String(decoding: mapped, as: UTF8.self)\n+        var mappedLines = mappedText.split(separator: \"\\n\")\n+        let mappedHeader = mappedLines.removeFirst()  // the mapped header",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#discussion_r101",
+  "id": 101,
+  "in_reply_to_id": null,
+  "line": null,
+  "node_id": "PRRC_101",
+  "original_commit_id": "@a3@",
+  "original_line": 14,
+  "original_start_line": null,
+  "path": "src/reader.swift",
+  "position": null,
+  "pull_request_review_id": 301,
+  "side": "RIGHT",
+  "start_line": null,
+  "updated_at": "2026-03-01T11:00:00Z",
+  "user": {
+   "login": "dev-two"
+  }
+ },
+ {
+  "body": "Agreed: the next push reads 64 entries at a time.",
+  "commit_id": "@b6@",
+  "created_at": "2026-03-01T11:30:00Z",
+  "diff_hunk": "@@ -7,5 +7,18 @@ struct TideReader {\n     var station = \"\"\n \n     func entries() throws -> [Entry] {\n-        let data = try Data(contentsOf: URL(fileURLWithPath: path))  // the whole file\n-        return parse(data)  // the station header first\n+        let handle = try FileHandle(forReadingFrom: URL(fileURLWithPath: path))\n+        let mapped = try handle.mapWholeFile()  // mmap the tide file\n+        let mappedText = String(decoding: mapped, as: UTF8.self)\n+        var mappedLines = mappedText.split(separator: \"\\n\")\n+        let mappedHeader = mappedLines.removeFirst()  // the mapped header",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#discussion_r102",
+  "id": 102,
+  "in_reply_to_id": 101,
+  "line": null,
+  "node_id": "PRRC_102",
+  "original_commit_id": "@a3@",
+  "original_line": 14,
+  "original_start_line": null,
+  "path": "src/reader.swift",
+  "position": null,
+  "pull_request_review_id": 302,
+  "side": "RIGHT",
+  "start_line": null,
+  "updated_at": "2026-03-01T11:30:00Z",
+  "user": {
+   "login": "dev-one"
+  }
+ },
+ {
+  "body": "Should the count stay in the header once #9 lands?",
+  "commit_id": "@b6@",
+  "created_at": "2026-03-01T14:00:00Z",
+  "diff_hunk": "@@ -18,3 +21,15 @@ struct Header {\n+    mutating func parse(_ line: Substring) {\n+        let fields = line.split(separator: \",\", omittingEmptySubsequences: false)\n+        guard fields.count == 3, !fields[0].isEmpty else { return }\n+        parsed.append(Entry(fields))\n+        header.entryCount += 1  // count each entry in the header",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#discussion_r103",
+  "id": 103,
+  "in_reply_to_id": null,
+  "line": null,
+  "node_id": "PRRC_103",
+  "original_commit_id": "@b5@",
+  "original_line": 29,
+  "original_start_line": null,
+  "path": "src/entries.swift",
+  "position": null,
+  "pull_request_review_id": 303,
+  "side": "RIGHT",
+  "start_line": null,
+  "updated_at": "2026-03-01T14:00:00Z",
+  "user": {
+   "login": "dev-three"
+  }
+ },
+ {
+  "body": "`read(upToCount:)` gives nil at the end of the file, so this loop ends there.",
+  "commit_id": "@b6@",
+  "created_at": "2026-03-01T14:00:00Z",
+  "diff_hunk": "@@ -9,4 +9,17 @@ struct TideReader {\n     func entries() throws -> [Entry] {\n+        let file = try FileHandle(forReadingFrom: URL(fileURLWithPath: path))\n+        var batchOut: [Entry] = []\n+        while let batch = try file.read(upToCount: 64 * Entry.size) {",
+  "html_url": "https://github.com/harbor/tidebook/pull/7#discussion_r104",
+  "id": 104,
+  "in_reply_to_id": null,
+  "line": 11,
+  "node_id": "PRRC_104",
+  "original_commit_id": "@b5@",
+  "original_line": 11,
+  "original_start_line": null,
+  "path": "src/reader.swift",
+  "position": 11,
+  "pull_request_review_id": 303,
+  "side": "RIGHT",
+  "start_line": null,
+  "updated_at": "2026-03-01T14:00:00Z",
+  "user": {
+   "login": "dev-three"
+  }
+ }
+]

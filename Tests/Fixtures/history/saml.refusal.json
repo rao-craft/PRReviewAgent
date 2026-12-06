@@ -1,0 +1,6 @@
+{
+ "kind": "reach",
+ "reasons": [
+  "GitHub refused harbor/tidebook#7 to dev-one through gh: harbor requires SAML single sign-on, and this login is not authorized for it (Resource protected by organization SAML enforcement). Authorize it for harbor at https://github.com/orgs/harbor/sso, then call again."
+ ]
+}
