@@ -151,5 +151,5 @@ token `@a1@` (and `@a1:7@`) is substituted with the fixture's sha when a test re
 
 - 2026-12-06: `taskpolicy -b swift test`: 107 tests (84 PRReviewCoreTests, 23 PRReviewAgentTests), 0 failures,
   2 skipped (the gated build and live tests), 278 s at background priority.
-- 2026-12-06: `PRREVIEW_BUILD=1 taskpolicy -b swift test --filter PRReviewBuildTests` started; it had not finished
-  when these commits were made, so its result is not recorded here.
+- 2026-12-06: `PRREVIEW_BUILD=1 taskpolicy -b swift test --filter PRReviewBuildTests`: 1 test, 0 failures, 195 s. The
+  installed runner describes five actions and reads a pull request by its link over the wire.
